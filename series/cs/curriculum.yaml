@@ -1,0 +1,34 @@
+# 100 sessions, CS50-style order (original scripts — no CS50 footage/slides).
+# status: planned | scripted | recorded | published
+# First 30 drafted; we'll extend once the format is proven.
+
+- {n: 1,  slug: binary-bulbs,        title: "Binary: ON আর OFF",                     concept: "bits, 2^n combinations, place values", code: python, status: scripted}
+- {n: 2,  slug: bits-bytes,          title: "Bit, Byte, KB, MB, GB",                 concept: "8 bits = byte, storage units, 1000 vs 1024", code: python}
+- {n: 3,  slug: ascii,               title: "Letter কীভাবে number হয়? (ASCII)",       concept: "ASCII table, 'A' = 65", code: c}
+- {n: 4,  slug: unicode-bangla,      title: "বাংলা অক্ষর computer-এ কীভাবে থাকে?",     concept: "Unicode, UTF-8, emoji, Bangla code points", code: python}
+- {n: 5,  slug: rgb-colors,          title: "Color = 3টা number (RGB)",               concept: "RGB, hex colors", code: python}
+- {n: 6,  slug: pixels-images,       title: "Photo আসলে pixel-এর grid",               concept: "pixels, resolution, file size", code: python}
+- {n: 7,  slug: sound-video,         title: "Sound আর Video-ও number",                concept: "sampling, frames per second", code: none}
+- {n: 8,  slug: algorithm-phonebook, title: "Algorithm কী? Phone book দিয়ে বুঝি",     concept: "algorithm, step-by-step instructions", code: none}
+- {n: 9,  slug: search-speed,        title: "১০০০ পাতায় নাম খুঁজতে কত step?",          concept: "linear vs halving, log2(n) intuition", code: python}
+- {n: 10, slug: pseudocode,          title: "Pseudocode: code-এর আগে plan",            concept: "pseudocode, functions/conditionals/loops preview", code: none}
+- {n: 11, slug: functions,           title: "Function: reusable instruction",          concept: "input → function → output", code: c}
+- {n: 12, slug: conditionals,        title: "if / else: computer-এর সিদ্ধান্ত",        concept: "conditionals, branches", code: c}
+- {n: 13, slug: loops,               title: "Loop: একই কাজ বারবার",                    concept: "for/while loops", code: c}
+- {n: 14, slug: boolean-logic,       title: "AND, OR, NOT — Boolean logic",            concept: "boolean expressions, truth tables", code: c}
+- {n: 15, slug: logic-gates,         title: "Logic gate: transistor থেকে চিন্তা",       concept: "gates built from switches", code: none}
+- {n: 16, slug: compiling,           title: "Code থেকে 0/1: Compiler কী করে?",          concept: "source code, compiler, machine code", code: c}
+- {n: 17, slug: hello-c,             title: "প্রথম C program: Hello, world",            concept: "main, printf, compile & run", code: c}
+- {n: 18, slug: variables-types,     title: "Variable আর Data type",                   concept: "int, float, char, bool, memory size", code: c}
+- {n: 19, slug: integer-overflow,    title: "Integer overflow: number যখন উল্টে যায়",   concept: "fixed bits, overflow, real bugs (Y2K, 2038)", code: c}
+- {n: 20, slug: float-imprecision,   title: "0.1 + 0.2 ≠ 0.3 কেন?",                    concept: "floating point imprecision", code: python}
+- {n: 21, slug: memory-ram,          title: "RAM: computer-এর short-term memory",      concept: "bytes, addresses", code: none}
+- {n: 22, slug: arrays,              title: "Array: পাশাপাশি সাজানো data",              concept: "contiguous memory, index from 0", code: c}
+- {n: 23, slug: strings,             title: "String আসলে character-এর array",          concept: "char arrays, null terminator \\0", code: c}
+- {n: 24, slug: cli-args,            title: "Command-line argument",                   concept: "argc, argv", code: c}
+- {n: 25, slug: big-o,               title: "Big O: algorithm কত fast?",               concept: "O(n), O(log n), O(n^2)", code: none}
+- {n: 26, slug: linear-binary-search,title: "Linear vs Binary search (code)",          concept: "search implementations", code: c}
+- {n: 27, slug: bubble-sort,         title: "Bubble sort",                             concept: "swaps, O(n^2)", code: c}
+- {n: 28, slug: selection-sort,      title: "Selection sort",                          concept: "find min, O(n^2)", code: c}
+- {n: 29, slug: recursion,           title: "Recursion: নিজেকেই call করা function",      concept: "base case, call stack", code: c}
+- {n: 30, slug: merge-sort,          title: "Merge sort: ভাগ করো, জয় করো",              concept: "divide & conquer, O(n log n)", code: c}

@@ -1,0 +1,34 @@
+{
+  "session": 1,
+  "total": 100,
+  "title": "Binary: ON আর OFF",
+  "lines": [
+    {"speaker": "boltu", "mood": "timid", "text": "Ifthy bhaiya… তোমার *laptop* আসলে কীভাবে চিন্তা করে? 🤔",
+      "visual": {"type": "question", "text": "?"}},
+
+    {"speaker": "ifthy", "text": "একটা গল্প বলি। রাত ১০টা — *রাফি* আর *মিতু* পাশাপাশি দুই building-এ থাকে।",
+      "visual": {"type": "torchStory", "names": ["রাফি", "মিতু"], "bubble": "কাল বিকেলে খেলা হবে? 🏏"}},
+    {"speaker": "boltu", "mood": "confused", "text": "Phone নাই? তাহলে কথা বলবে কীভাবে?"},
+    {"speaker": "ifthy", "text": "Torch দিয়ে! ১ বার জ্বালালে খেলা হবে?, ২ বার *হ্যাঁ*, ৩ বার *না*।",
+      "visual": {"type": "torchStory", "names": ["রাফি", "মিতু"],
+        "signals": [{"side": "left", "count": 1, "at": 1.0}, {"side": "right", "count": 2, "at": 3.2}],
+        "codebook": [{"flashes": 1, "meaning": "খেলা হবে?"}, {"flashes": 2, "meaning": "হ্যাঁ, আসছি!"}, {"flashes": 3, "meaning": "না, পরীক্ষা 😩"}]}},
+    {"speaker": "boltu", "text": "শুধু আলো জ্বালিয়ে-নিভিয়ে নিজেদের *language*!",
+      "visual": {"type": "text", "emoji": "🔦", "text": "ON / OFF = LANGUAGE", "sub": "নিজেদের secret code"}},
+    {"speaker": "ifthy", "text": "Computer-ও ঠিক তাই করে। ON মানে 1, OFF মানে 0 — একে বলে *bit*।",
+      "visual": {"type": "bulbs", "states": [1], "blink": true, "showBits": true, "label": "1 bulb = 1 bit"}},
+    {"speaker": "boltu", "text": "তাহলে দুইটা bulb দিয়ে কয়টা message পাঠানো যায়?",
+      "visual": {"type": "combos", "bulbs": 2, "meanings": ["আজ না", "বিকেল ৪টা", "মাঠে আসো", "সবাই আসো!"]}},
+    {"speaker": "ifthy", "text": "00, 01, 10, 11 — চারটা! তিনটা হলে আটটা। প্রতিবার *double*।",
+      "visual": {"type": "combos", "bulbs": 3}},
+    {"speaker": "ifthy", "text": "আর 1 0 1? ঘরের value 4, 2, 1 — তাই 4 + 0 + 1 = *5*!",
+      "visual": {"type": "bulbs", "states": [1, 0, 1], "showBits": true, "placeValues": true, "showSum": true}},
+    {"speaker": "boltu", "mood": "blown", "text": "ওরে বাবা! আলো দিয়ে সংখ্যাও লেখা যায়!? 🤯"},
+    {"speaker": "ifthy", "text": "Text, photo, video — সবকিছুই শেষে শুধু 0 আর 1। এটাই *binary*।",
+      "visual": {"type": "binaryRain", "text": "সবকিছুই\n0 আর 1"}},
+    {"speaker": "boltu", "mood": "aha", "text": "ওহহহ! বুঝছি! 💡",
+      "visual": {"type": "aha", "text": "BINARY!"}},
+    {"speaker": "ifthy", "text": "পরের পর্বে — আলো দিয়ে *letter* পাঠানো। Follow করে রাখো!",
+      "visual": {"type": "outro", "next": "আলো দিয়ে letter পাঠানো (ASCII)", "series": "Session 1/100"}}
+  ]
+}

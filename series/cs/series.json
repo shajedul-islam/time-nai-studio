@@ -1,0 +1,9 @@
+{
+  "id": "cs",
+  "name": "Computer Science",
+  "total": 100,
+  "language": "Banglish",
+  "curriculum": "curriculum.yaml",
+  "hashtags": ["#computerscience", "#programming", "#banglatech", "#timenAI", "#learninpublic"],
+  "notesRepo": "100-days-of-computer-science"
+}

@@ -1,0 +1,6 @@
+node_modules/
+out/
+public/_render/
+series/**/episodes/**/face.*
+.env
+series/**/episodes/**/boltu.*

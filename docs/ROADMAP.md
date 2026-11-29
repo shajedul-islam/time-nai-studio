@@ -1,0 +1,58 @@
+# Roadmap & handoff
+
+_Context carried over from the planning chat (claude.ai, Nov 2026). Keep this file current — it's the project's long-term memory._
+
+## Goal
+Portfolio first for Ifthy (GitHub notes repo + video channel), monetization second. Long term: an agentic,
+mostly hands-off production system where humans only approve — possibly reusable for other creators later
+(keep channel-specific things in config: `series/<id>/series.json`, docs, Boltu).
+
+## Decided
+- Channel **time nAI** ("টাইম নাই" + AI), tagline "টাইম নাই? আসো সহজে শেখাই!". Banglish. 3–4 videos/week.
+- Platforms: YouTube Shorts + Facebook Page Reels + Ifthy's GitHub notes repo (`100-days-of-computer-science`).
+- Presenters: Ifthy (real, on camera) + Boltu (code-drawn mascot, see `docs/BOLTU.md`). Ifthy voices Boltu; pipeline pitch-shifts.
+- Format: cold open (Boltu asks) → 1.8s sting → Q&A → aha + ting → teaser. Dynamic camera shots per line.
+- Rendering: Remotion template (no AI video/avatar tools — Higgsfield and Lemo-Opuscar were evaluated and rejected: cost, authenticity, tokens).
+- Content organised in series (`series/cs` first).
+
+## Status
+- [x] Template: paper-lab style, captions, SFX, shots, Boltu, sting
+- [x] Voice pipeline (`scripts/render.mjs`): splits `face.mp4` + `boltu.m4a` at pauses, pitch-shifts Boltu, per-line timing — tested with synthetic audio only
+- [x] Episode cs/001 (binary) — passes `npm run validate -- cs 001`
+- [x] Style memory: `CLAUDE.md`, `docs/*`, validator, project skill `.claude/skills/time-nai-episode-writer`
+- [ ] **First real render on the laptop** of the latest version (previews so far came from a stand-in renderer)
+- [ ] Real recordings for cs/001 (Ifthy) + sting voice `public/sting/tagline.wav`
+- [ ] Episodes cs/002–003
+
+## Known risks / check on first real render
+- `OffthreadVideo` `startFrom` may be deprecated in newer Remotion (renamed `trimBefore`) — switch if warned.
+- `@remotion/*` packages must all be the same version (`npx remotion versions`).
+- Silence-based line splitting needs clear ~1s pauses; tune `silencedetect` noise if counts mismatch.
+- YouTube API uploads from unaudited projects may be locked private (conflicting 2026 info) — test.
+- Facebook Reels API: own Page only; check dev-mode vs live-mode visibility.
+- Platform policies: keep Ifthy's real face/voice and human edits — avoid "mass-produced" looking output.
+
+## Agentic system plan (GitHub = control plane, humans approve)
+Agents run via Claude Code GitHub Actions (`anthropics/claude-code-action`, reads CLAUDE.md; `@claude` in PRs/issues).
+1. **Planner** (weekly) — picks next topics from `series/<id>/curriculum.yaml`, opens issues
+2. **Writer** (issue labelled `planned`) — writes the episode, runs `npm run validate`, self-fixes, opens PR
+3. **Reviewer** (PR opened) — checks accuracy, Banglish, spec; comments
+4. **Fixer** (`@claude …` comments from Ifthy/owner) — applies requested edits
+5. **Renderer** (deterministic, not LLM) — on recordings uploaded → render preview, attach to PR
+6. **Publisher** (label `approved`) — upload YT/FB, write links back, update curriculum
+7. **Analyst** (weekly) — stats + comment digest, suggests topics, proposes `docs/LESSONS.md` rules
+8. **Template engineer** (later) — builds new visual types as separate `template` PRs with preview stills
+Human gates: script approval, video approval. Ifthy is a repo collaborator.
+
+### Phases
+1. Style memory + validator — **done**
+2. Writer agent — run locally in Claude Code first ("write cs episode 002"), then as a GitHub Action
+3. Reviewer + `@claude` fixes on PRs
+4. Renderer in Actions + recording intake
+5. Publisher + Analyst
+6. Template engineer
+
+### Open decisions (owner)
+- GitHub home: org `time-nai` (recommended) vs personal account
+- Anthropic API key for Actions, with a monthly spend limit
+- Recording upload: Google Drive folder (recommended) vs directly to GitHub

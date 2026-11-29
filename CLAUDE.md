@@ -1,0 +1,41 @@
+# time nAI — instructions for AI agents (and humans)
+
+This repo (**time-nai-studio**) produces **time nAI** — Banglish explainer Shorts/Reels for YouTube + Facebook,
+presented by **Ifthy bhaiya** (real person, 1st-year CS student) and **Boltu** (cartoon bulb-head kid).
+Tagline: **"টাইম নাই? আসো সহজে শেখাই!"**
+
+Content is organised in **series** (categories): `series/<id>/` with its own `series.json`, `curriculum.yaml`
+and `episodes/NNN-slug/`. The first series is `cs` (Computer Science). New categories = new series folders;
+the look, Boltu and the pipeline are shared by all series.
+
+Claude Code reads this file automatically. Agents running in GitHub Actions read it too.
+**Read these before doing anything:**
+
+| File | What it defines |
+|---|---|
+| `docs/STYLE.md` | Visual + editorial style (paper lab look, captions, shots, sound) |
+| `docs/BOLTU.md` | Boltu's character bible — look, personality, voice, running gags |
+| `docs/EPISODE_SPEC.md` | The exact episode format and `scene.json` rules |
+| `docs/ROADMAP.md` | Status, decisions, risks, and the agentic-system plan — **update it as work progresses** |
+| `docs/LESSONS.md` | Corrections humans made to past episodes — **never repeat these mistakes** |
+| `series/cs/episodes/001-binary-bulbs/` | The gold-standard example episode |
+| `series/<id>/series.json` | Series settings (name, episode count, hashtags) |
+| `series/<id>/curriculum.yaml` | Topic order and status for that series |
+
+## Golden rules
+1. **Never change the look by accident.** Style lives in `src/` (Remotion). Content lives in `series/<id>/episodes/NNN-slug/`.
+   An episode agent edits only its own episode folder. Template changes go in a separate PR labelled `template`.
+2. **Every episode must pass `npm run validate -- <series> NNN`** before a PR is opened.
+3. **Humans approve, agents propose.** Agents open PRs and comment; they never merge, never publish without the `approved` label.
+4. **Accuracy beats cleverness.** Technical facts must be correct for a CS student audience. If unsure, say so in the PR.
+5. **Original content only.** CS50 inspires the topic order — never copy its slides, footage or wording. No copyrighted characters.
+6. When a human corrects an episode (PR review comment, edit), add a one-line rule to `docs/LESSONS.md`.
+
+## Workflow state (GitHub labels on the session PR / issue)
+`planned` → `scripted` (agent opened PR) → `script-approved` (human) → `recorded` (recordings uploaded)
+→ `rendered` (preview attached) → `approved` (human) → `published` (links written back)
+
+## Commands
+- `npm run validate -- cs 001` — check an episode against the spec (series defaults to `cs`)
+- `npm run render -- cs 001` — render (uses recordings if present) → `out/cs-001-….mp4`
+- `npm run studio` — live preview / visual debugging
