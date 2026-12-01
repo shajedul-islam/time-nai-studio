@@ -1,0 +1,31 @@
+{
+  "session": 3,
+  "total": 100,
+  "title": "Letter কীভাবে number হয়? (ASCII)",
+  "lines": [
+    {"speaker": "boltu", "mood": "timid", "text": "Ifthy bhaiya… computer তো শুধু 0 আর 1 বোঝে। তাহলে *A* লিখি কীভাবে? 🤔",
+      "visual": {"type": "question", "text": "A?"}},
+
+    {"speaker": "ifthy", "text": "রাফি আর মিতুর কথা মনে আছে? এবার ওরা torch দিয়ে *নাম* পাঠাতে চায়।",
+      "visual": {"type": "torchStory", "names": ["রাফি", "মিতু"], "bubble": "আমার নাম পাঠাবো! ✉️"}},
+    {"speaker": "boltu", "mood": "confused", "text": "কিন্তু torch তো letter চেনে না!"},
+    {"speaker": "ifthy", "text": "তাই ওরা একটা *list* বানালো: ১ বার জ্বালালে A, ২ বার B, ৩ বার C…",
+      "visual": {"type": "torchStory", "names": ["রাফি", "মিতু"],
+        "signals": [{"side": "left", "count": 1, "at": 0.8}, {"side": "left", "count": 2, "at": 2.6}],
+        "codebook": [{"flashes": 1, "meaning": "A"}, {"flashes": 2, "meaning": "B"}, {"flashes": 3, "meaning": "C"}]}},
+    {"speaker": "ifthy", "text": "Computer-ও এমন একটা list মানে, নাম *ASCII*। সবাই একই list মানে।",
+      "visual": {"type": "text", "emoji": "📖", "text": "ASCII", "sub": "letter ↔ number-এর common list"}},
+    {"speaker": "boltu", "text": "তাহলে A-এর number কত?"},
+    {"speaker": "ifthy", "text": "A = *65*, B = 66, C = 67… আর ছোট a = 97!",
+      "visual": {"type": "text", "emoji": "🔠", "text": "A = 65   a = 97", "sub": "B = 66, C = 67 …"}},
+    {"speaker": "ifthy", "text": "আর 65 binary-তে 01000001 — এক *byte*-এ আরামসে ধরে যায়!",
+      "visual": {"type": "text", "emoji": "💡", "text": "65 = 01000001", "sub": "1 letter = 1 byte"}},
+    {"speaker": "boltu", "mood": "blown", "text": "ওরে বাবা! আমি যা type করি সব আসলে number!? 🤯"},
+    {"speaker": "ifthy", "text": "হ্যাঁ! HI লিখলে ভিতরে থাকে 72, 73 — শুধু *number*।",
+      "visual": {"type": "text", "emoji": "⌨️", "text": "H I = 72 73", "sub": "screen-এ letter, ভিতরে number"}},
+    {"speaker": "boltu", "mood": "aha", "text": "ওহহহ! বুঝছি! Letter মানে আসলে *number*! 💡",
+      "visual": {"type": "aha", "text": "ASCII!"}},
+    {"speaker": "ifthy", "text": "কিন্তু বাংলা 'ক' তো ASCII-তে নাই! পরের পর্বে — *Unicode*। Follow করে রাখো!",
+      "visual": {"type": "outro", "next": "বাংলা অক্ষর computer-এ কীভাবে থাকে? (Unicode)", "series": "Session 3/100"}}
+  ]
+}

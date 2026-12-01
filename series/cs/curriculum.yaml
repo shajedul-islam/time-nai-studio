@@ -4,7 +4,7 @@
 
 - {n: 1,  slug: binary-bulbs,        title: "Binary: ON আর OFF",                     concept: "bits, 2^n combinations, place values", code: python, status: scripted}
 - {n: 2,  slug: bits-bytes,          title: "Bit, Byte, KB, MB, GB",                 concept: "8 bits = byte, storage units, 1000 vs 1024", code: python}
-- {n: 3,  slug: ascii,               title: "Letter কীভাবে number হয়? (ASCII)",       concept: "ASCII table, 'A' = 65", code: c}
+- {n: 3,  slug: ascii,               title: "Letter কীভাবে number হয়? (ASCII)",       concept: "ASCII table, 'A' = 65", code: c, status: scripted}
 - {n: 4,  slug: unicode-bangla,      title: "বাংলা অক্ষর computer-এ কীভাবে থাকে?",     concept: "Unicode, UTF-8, emoji, Bangla code points", code: python}
 - {n: 5,  slug: rgb-colors,          title: "Color = 3টা number (RGB)",               concept: "RGB, hex colors", code: python}
 - {n: 6,  slug: pixels-images,       title: "Photo আসলে pixel-এর grid",               concept: "pixels, resolution, file size", code: python}
