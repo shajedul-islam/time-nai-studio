@@ -1,0 +1,29 @@
+{
+  "session": 2,
+  "total": 100,
+  "title": "Bit, Byte, KB, MB, GB",
+  "lines": [
+    {"speaker": "boltu", "mood": "timid", "text": "Ifthy bhaiya… 64 GB pen drive কিনলাম, laptop বলে 59.6! দোকানদার *ঠকাইছে*? 😭",
+      "visual": {"type": "question", "text": "?"}},
+
+    {"speaker": "ifthy", "text": "না রে! আগে মাপের একক বুঝি। একটা bulb মানে একটা *bit* — 0 নাহয় 1।",
+      "visual": {"type": "bulbs", "states": [1], "blink": true, "showBits": true, "label": "1 bulb = 1 bit"}},
+    {"speaker": "ifthy", "text": "১২টা ডিমে এক ডজন, তেমনি ৮টা bit-এ এক *byte*।",
+      "visual": {"type": "text", "emoji": "🥚", "text": "8 bits = 1 BYTE", "sub": "যেমন ১২টা ডিম = ১ ডজন"}},
+    {"speaker": "boltu", "mood": "confused", "text": "৮টা কেন? ১০টা হলে তো হিসাব সহজ হতো!"},
+    {"speaker": "ifthy", "text": "৮ bit-এ 256 রকম pattern — একটা letter রাখতে যথেষ্ট। এভাবেই এটা *standard* হয়ে গেছে।",
+      "visual": {"type": "text", "emoji": "🔤", "text": "2⁸ = 256", "sub": "এক byte-এ 256 রকম pattern"}},
+    {"speaker": "boltu", "text": "আচ্ছা, তাহলে KB, MB, GB কী জিনিস?"},
+    {"speaker": "ifthy", "text": "1000 byte = 1 *KB*, 1000 KB = 1 MB, 1000 MB = 1 GB। প্রতি ধাপে ×1000।",
+      "visual": {"type": "text", "emoji": "📦", "text": "KB → MB → GB", "sub": "প্রতি ধাপে ×1000"}},
+    {"speaker": "ifthy", "text": "কিন্তু computer 2 দিয়ে গোনে — 2¹⁰ = *1024*। তাই অনেকে 1000-এর বদলে 1024 ধরে।",
+      "visual": {"type": "text", "emoji": "🧮", "text": "2¹⁰ = 1024", "sub": "computer-এর প্রিয় \"হাজার\""}},
+    {"speaker": "boltu", "mood": "blown", "text": "ওরে বাবা! একই GB-র দুইটা মাপ!? 🤯"},
+    {"speaker": "ifthy", "text": "Pen drive company গোনে 1000 দিয়ে, Windows গোনে 1024 দিয়ে — তাই দেখায় *59.6*!",
+      "visual": {"type": "text", "emoji": "💾", "text": "64 GB ≈ 59.6 GB", "sub": "64,000,000,000 ÷ 1024³"}},
+    {"speaker": "boltu", "mood": "aha", "text": "ওহহহ! দোকানদার ঠকায় নাই — শুধু *হিসাব* আলাদা! 💡",
+      "visual": {"type": "aha", "text": "BYTE!"}},
+    {"speaker": "ifthy", "text": "পরের পর্বে — letter কীভাবে number হয়? *ASCII*! Follow করে রাখো!",
+      "visual": {"type": "outro", "next": "Letter কীভাবে number হয়? (ASCII)", "series": "Session 2/100"}}
+  ]
+}
