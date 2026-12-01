@@ -24,7 +24,7 @@ mostly hands-off production system where humans only approve — possibly reusab
 - [ ] Real recordings for cs/001 (Ifthy) + sting voice `public/sting/tagline.wav`
 - [x] Episode cs/002 (bits-bytes) scripted 2026-12-01 with the episode-writer skill. It passes validate (~61s) and needs human script review.
 - [ ] Episode cs/003 (ascii)
-- [ ] cs/001's teaser promises "letter (ASCII)" next, but the curriculum has bits-bytes as #2. Fix by re-wording the 001 teaser before recording, or by swapping 002↔003.
+- [x] cs/001 teaser re-worded to point to bits-bytes (was "letter (ASCII)") so it matches the curriculum order.
 - [ ] Template idea: a `units` ladder visual (bit → byte → KB → MB → GB). Also, `bulbs` overflows at 8 bulbs (size 110 + gap 30 > 1080px), so a byte can't be shown as 8 bulbs yet. 002 uses `text` beats for now.
 
 ## Known risks / check on first real render
