@@ -24,7 +24,7 @@ Put both files in this folder and run `npm run render -- 001`. The script checks
 4. 00, 01, 10, 11 — চারটা! তিনটা হলে আটটা। প্রতিবার double।
 5. আর 1 0 1? ঘরের value 4, 2, 1 — তাই 4 + 0 + 1 = 5!
 6. Text, photo, video — সবকিছুই শেষে শুধু 0 আর 1। এটাই binary।
-7. পরের পর্বে — আলো দিয়ে letter পাঠানো। Follow করে রাখো!
+7. পরের পর্বে — bit জমিয়ে byte, KB, GB! Follow করে রাখো!
 
 ## Boltu's lines (6)
 1. Ifthy bhaiya… তোমার laptop আসলে কীভাবে চিন্তা করে? 🤔 *(shy, curious)*

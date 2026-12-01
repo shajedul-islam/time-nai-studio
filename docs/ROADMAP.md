@@ -22,7 +22,10 @@ mostly hands-off production system where humans only approve — possibly reusab
 - [x] Style memory: `CLAUDE.md`, `docs/*`, validator, project skill `.claude/skills/time-nai-episode-writer`
 - [ ] **First real render on the laptop** of the latest version (previews so far came from a stand-in renderer)
 - [ ] Real recordings for cs/001 (Ifthy) + sting voice `public/sting/tagline.wav`
-- [ ] Episodes cs/002–003
+- [x] Episode cs/002 (bits-bytes) scripted 2026-12-01 with the episode-writer skill. It passes validate (~61s) and needs human script review.
+- [ ] Episode cs/003 (ascii)
+- [x] cs/001 teaser re-worded to point to bits-bytes (was "letter (ASCII)") so it matches the curriculum order.
+- [ ] Template idea: a `units` ladder visual (bit → byte → KB → MB → GB). Also, `bulbs` overflows at 8 bulbs (size 110 + gap 30 > 1080px), so a byte can't be shown as 8 bulbs yet. 002 uses `text` beats for now.
 
 ## Known risks / check on first real render
 - `OffthreadVideo` `startFrom` may be deprecated in newer Remotion (renamed `trimBefore`) — switch if warned.

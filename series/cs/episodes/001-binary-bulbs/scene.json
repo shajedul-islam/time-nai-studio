@@ -28,7 +28,7 @@
       "visual": {"type": "binaryRain", "text": "সবকিছুই\n0 আর 1"}},
     {"speaker": "boltu", "mood": "aha", "text": "ওহহহ! বুঝছি! 💡",
       "visual": {"type": "aha", "text": "BINARY!"}},
-    {"speaker": "ifthy", "text": "পরের পর্বে — আলো দিয়ে *letter* পাঠানো। Follow করে রাখো!",
-      "visual": {"type": "outro", "next": "আলো দিয়ে letter পাঠানো (ASCII)", "series": "Session 1/100"}}
+    {"speaker": "ifthy", "text": "পরের পর্বে — bit জমিয়ে *byte*, KB, GB! Follow করে রাখো!",
+      "visual": {"type": "outro", "next": "Bit, Byte, KB, MB, GB", "series": "Session 1/100"}}
   ]
 }
