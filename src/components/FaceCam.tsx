@@ -49,7 +49,7 @@ export const FaceCam: React.FC<Props> = ({src, tl, ifthyClips, listenClip, speak
                 <OffthreadVideo
                   src={staticFile(src)}
                   muted
-                  startFrom={Math.round(listenClip.start * fps)}
+                  trimBefore={Math.round(listenClip.start * fps)}
                   style={{width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 30%", transform: `scale(${breathe})`, position: "absolute"}}
                 />
               </Loop>
@@ -59,7 +59,7 @@ export const FaceCam: React.FC<Props> = ({src, tl, ifthyClips, listenClip, speak
                 <OffthreadVideo
                   src={staticFile(src)}
                   muted
-                  startFrom={Math.round(ifthyClips[i].start * fps)}
+                  trimBefore={Math.round(ifthyClips[i].start * fps)}
                   style={{width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 30%", transform: `scale(${breathe})`, position: "absolute"}}
                 />
               </Sequence>

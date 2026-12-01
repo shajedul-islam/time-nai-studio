@@ -20,13 +20,13 @@ mostly hands-off production system where humans only approve — possibly reusab
 - [x] Voice pipeline (`scripts/render.mjs`): splits `face.mp4` + `boltu.m4a` at pauses, pitch-shifts Boltu, per-line timing — tested with synthetic audio only
 - [x] Episode cs/001 (binary) — passes `npm run validate -- cs 001`
 - [x] Style memory: `CLAUDE.md`, `docs/*`, validator, project skill `.claude/skills/time-nai-episode-writer`
-- [ ] **First real render on the laptop** of the latest version (previews so far came from a stand-in renderer)
+- [x] First real render on the laptop (2026-11-30): `npm run render -- cs 001` → `out/cs-001-binary-bulbs.mp4` (1080×1920, ~58s, silent preview with placeholder faces — no recordings yet). Remotion 4.0.547, no warnings.
 - [ ] Real recordings for cs/001 (Ifthy) + sting voice `public/sting/tagline.wav`
 - [ ] Episodes cs/002–003
 
 ## Known risks / check on first real render
-- `OffthreadVideo` `startFrom` may be deprecated in newer Remotion (renamed `trimBefore`) — switch if warned.
-- `@remotion/*` packages must all be the same version (`npx remotion versions`).
+- ~~`OffthreadVideo` `startFrom` deprecated (renamed `trimBefore`)~~ — **fixed** in `src/components/FaceCam.tsx` (2026-11-30).
+- `@remotion/*` packages must all be the same version (`npx remotion versions`) — checked 2026-11-30: all 4.0.547.
 - Silence-based line splitting needs clear ~1s pauses; tune `silencedetect` noise if counts mismatch.
 - YouTube API uploads from unaudited projects may be locked private (conflicting 2026 info) — test.
 - Facebook Reels API: own Page only; check dev-mode vs live-mode visibility.
