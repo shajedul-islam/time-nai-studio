@@ -5,7 +5,7 @@
 - {n: 1,  slug: binary-bulbs,        title: "Binary: ON আর OFF", concept: "switchboard analogy: bit, 2^n combinations, place values 4-2-1, transistors and voltage", code: python, status: scripted}
 - {n: 2,  slug: bits-bytes,          title: "Bit, Byte, KB, MB, GB",                 concept: "8 bits = byte (why 8: 6-bit too small, power of two, IBM System/360), KB/MB/GB (1000; 1024 for memory)", code: python, status: scripted}
 - {n: 3,  slug: old-photos,          title: "পুরনো phone-এর ছবি ঘোলা কেন?",         concept: "pixels, 3 bytes per pixel (RGB), camera sensor vs storage limits, compression, video = many frames", code: python, status: planned}
-- {n: 4,  slug: ascii,               title: "Letter কীভাবে number হয়? (ASCII)",       concept: "ASCII table, 'A' = 65", code: c}
+- {n: 4,  slug: ascii,               title: "Letter কীভাবে number হয়? (ASCII)",       concept: "ASCII as the class register (roll numbers), A = 65 = 01000001, case differs by 32, 128 codes, no Bangla", code: c, status: scripted}
 - {n: 5,  slug: unicode-bangla,      title: "বাংলা অক্ষর computer-এ কীভাবে থাকে?",     concept: "Unicode, UTF-8, emoji, Bangla code points", code: python}
 - {n: 6,  slug: rgb-colors,          title: "Color = 3টা number (RGB)",               concept: "RGB, hex colors", code: python}
 - {n: 7,  slug: pixels-images,       title: "Photo আসলে pixel-এর grid",               concept: "pixels, resolution, file size", code: python}
