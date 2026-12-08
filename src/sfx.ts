@@ -1,5 +1,6 @@
 import {TRANSITION} from "./types";
 import {Timeline} from "./timeline";
+import {gridRooms, gridStagger, roomStepSeconds} from "./beats/Room";
 
 // Sound effects are derived from the timeline automatically — no manual timing.
 // Files live in public/sfx/ (synthesised, royalty-free).
@@ -43,6 +44,23 @@ export const buildSfxCues = (tl: Timeline, fps: number): Cue[] => {
           for (let n = 0; n < s.count; n++) cues.push({src: "sfx/click.wav", frame: f + F(s.at + n * FLASH), volume: 0.55});
         }
         break;
+      case "room": {
+        const seq = b.sequence && b.sequence.length ? b.sequence : [b.states ?? []];
+        const per = roomStepSeconds(b);
+        seq.forEach((st, k) => {
+          const prev = k === 0 ? b.appliances.map(() => 0) : seq[k - 1];
+          if (st.some((x, j) => x !== prev[j])) cues.push({src: "sfx/click.wav", frame: f + F(k * per) + 4, volume: 0.55});
+        });
+        if (b.showSum && b.values) cues.push({src: "sfx/ding.wav", frame: f + F(0.6), volume: 0.35});
+        break;
+      }
+      case "roomGrid": {
+        const per = gridStagger(b, fps);
+        const n = gridRooms(b).length;
+        for (let k = 0; k < n; k++) cues.push({src: "sfx/pop.wav", frame: f + k * per, volume: 0.28});
+        if (b.verdict) cues.push({src: "sfx/ding.wav", frame: f + n * per + 6, volume: 0.35});
+        break;
+      }
       case "text":
         cues.push({src: "sfx/pop.wav", frame: f + 4, volume: 0.32});
         break;

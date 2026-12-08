@@ -7,6 +7,7 @@ export type {Mood};
 // without recordings it's estimated from text length so previews still work.
 
 export type Bit = 0 | 1;
+export type Appliance = "fan" | "light" | "machine"; // machine = mosquito machine on the wall socket
 
 export type Beat =
   | {type: "question"; duration: number; text?: string} // big Boltu asking (cold open)
@@ -30,6 +31,31 @@ export type Beat =
       bubble?: string;
       signals?: {side: "left" | "right"; count: number; at: number}[];
       codebook?: {flashes: number; meaning: string}[];
+    }
+  | {
+      // a real bedroom + switchboard; states/sequence follow the appliances order
+      type: "room";
+      duration: number;
+      appliances: Appliance[];
+      states?: Bit[];
+      sequence?: Bit[][]; // steps through these evenly during the line
+      values?: number[]; // price tags hung under the switches
+      showSum?: boolean;
+      showBits?: boolean;
+      night?: boolean;
+      sleeper?: boolean; // someone asleep in the bed
+      label?: string;
+    }
+  | {
+      // a grid of small rooms (all 2^n states, or the listed ones)
+      type: "roomGrid";
+      duration: number;
+      appliances: Appliance[];
+      rooms?: {states: Bit[]; label?: string}[];
+      values?: number[];
+      showSum?: boolean;
+      verdict?: "clash" | "ok";
+      label?: string;
     }
   | {type: "text"; duration: number; text: string; sub?: string; emoji?: string}
   | {type: "binaryRain"; duration: number; text?: string}

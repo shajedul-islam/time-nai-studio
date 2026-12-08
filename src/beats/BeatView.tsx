@@ -4,6 +4,7 @@ import {Beat, Bit} from "../types";
 import {card, tag, theme} from "../theme";
 import {Bulb} from "../components/Bulb";
 import {TorchStory} from "./TorchStory";
+import {RoomBeat, RoomGridBeat} from "./Room";
 import {Boltu, Mood} from "../components/Boltu";
 
 export type BoltuState = {brightness: number; mood: Mood; talking: boolean};
@@ -53,6 +54,10 @@ export const BeatView: React.FC<{beat: Beat; boltu: BoltuState}> = ({beat, boltu
       return <CombosBeat bulbs={beat.bulbs} meanings={beat.meanings} />;
     case "torchStory":
       return <TorchStory {...beat} />;
+    case "room":
+      return <RoomBeat {...beat} />;
+    case "roomGrid":
+      return <RoomGridBeat {...beat} />;
     case "text":
       return <TextBeat text={beat.text} sub={beat.sub} emoji={beat.emoji} />;
     case "binaryRain":
