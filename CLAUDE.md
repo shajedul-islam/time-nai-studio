@@ -26,9 +26,12 @@ Claude Code reads this file automatically. Agents running in GitHub Actions read
 
 ## Golden rules
 1. **Never change the look by accident.** Style lives in `src/` (Remotion). Content lives in `series/<id>/episodes/NNN-slug/`.
-   An episode agent edits only its own episode folder. Template changes go in a separate PR labelled `template`.
-2. **Every episode must pass `npm run validate -- <series> NNN`** before a PR is opened.
-3. **Humans approve, agents propose.** Agents open PRs and comment; they never merge, never publish without the `approved` label.
+   An episode agent edits only its own episode folder. Template changes go in their own commit (`template: …`), separate from content.
+2. **Every episode must pass `npm run validate -- <series> NNN`** before it is committed.
+3. **Humans approve, agents propose.** Nothing is committed until the owner has approved it, and nothing is published without the owner's go-ahead.
+   **Solo mode (current):** only the owner works on the repo, so no PRs: after the owner approves in chat, the agent commits
+   directly to `master` (template and content as separate commits) and pushes. Switch back to PRs (agents open them, never merge,
+   never publish without the `approved` label) once Ifthy or the GitHub Actions agents start contributing.
 4. **Accuracy beats cleverness.** Technical facts must be correct for a CS student audience. Research every claim against
    reliable sources (see "Fact-checking" in `docs/EPISODE_SPEC.md`), never take a premise on trust — not even the owner's —
    and say clearly when an idea is inaccurate. If unsure, say so in the PR.
