@@ -1,6 +1,7 @@
 # time-nai-studio
 
-Turns an episode folder (`scene.json` + Ifthy's `face.mp4`) into a 1080×1920 Banglish CS explainer Short for YouTube Shorts and Facebook Reels.
+Turns an episode folder (`scene.json` + Ifthy's `face.mp4`) into a 1080×1920 Banglish CS explainer Short (up to 2:40) for YouTube Shorts and Facebook Reels.
+Agents: start with `CLAUDE.md`.
 
 ```
 series/cs/episodes/001-binary-bulbs/
@@ -55,9 +56,10 @@ Everything else (look, Boltu, shots, captions, voice pipeline) is shared.
 - Sound effects are added automatically from the scene (`public/sfx/`, synthesised, royalty-free)
 - Optional music: put a track at `public/music/bg.mp3` and add `"music": "music/bg.mp3"` to `scene.json`
 
-## Roadmap
+## Roadmap (details in `docs/ROADMAP.md`)
 - [x] Phase 0: template + Session 001
-- [ ] Sessions 002–003, pilot publish (manual upload)
-- [ ] Phase 1: weekly AI generation of scene/script/notes → GitHub PR
+- [x] Sessions 001–004 scripted in the natural style; `room` visuals for 001
+- [ ] Visuals for 002–004, recordings, pilot publish (manual upload)
+- [ ] Phase 1: AI generation of scene/script/notes in batches of 4
 - [ ] Phase 2: Drive inbox → render in GitHub Actions → preview approval
 - [ ] Phase 3: auto-publish (FB Reels API, YouTube) + weekly analytics

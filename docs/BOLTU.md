@@ -11,7 +11,8 @@ purpose, interrupts, overreacts, is easily amazed. Calls Ifthy **"Ifthy bhaiya"*
 
 ## Voice
 Recorded by Ifthy in a childish, excited, slightly whiny voice; the pipeline pitch-shifts it (`PITCH` in `scripts/render.mjs`).
-Short lines. Lots of "ওহহহ!", "ওরে বাবা!", "মানে?", "তাহলে…?".
+Natural, full sentences like a real kid (see `docs/CONVERSATION.md`): he guesses, objects and reacts specifically.
+Lots of "ওহহহ!", "ওরে বাবা!", "মানে?", "তাহলে…?" to open his lines.
 
 ## The bulb gag (every episode)
 | Moment | Boltu |

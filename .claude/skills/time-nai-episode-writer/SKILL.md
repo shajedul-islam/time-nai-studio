@@ -40,8 +40,8 @@ If the repo is available, read `CLAUDE.md`, `docs/STYLE.md`, `docs/BOLTU.md`, `d
   (a room, a switchboard, a fan, a restaurant kitchen, a tea stall), the animation shows that actual thing, drawn in the
   paper-lab style, and it changes with the dialogue (switch flips → the fan starts spinning). Abstract cards (bulbs,
   numbers, text) are only for the abstract part: the numbers, the terms, the sums.
-- If the scene doesn't exist as a visual yet, list it under "Visuals needed" in `script.md`; a `template` PR builds it
-  before the episode is rendered. Don't substitute generic bulbs or emoji for a real-world object.
+- If the scene doesn't exist as a visual yet, list it under "Visuals needed" in `script.md`; a separate `template` change
+  builds it before the episode is rendered. Don't substitute generic bulbs or emoji for a real-world object.
 - Technical accuracy first. One idea per episode. CS50 may inspire topic order only — never copy its content. No copyrighted characters.
 
 ## Fact-checking (every episode, before writing lines)
@@ -55,7 +55,7 @@ If the repo is available, read `CLAUDE.md`, `docs/STYLE.md`, `docs/BOLTU.md`, `d
 - **Keep facts in their own context.** A fact about old computer screens is not a fact about old phone photos.
 - **Prefer what you can source.** If a number can't be verified, drop it or say "প্রায়/মোটামুটি" with a sourced range.
 - `script.md` gets a `## Fact check` table: every claim in the dialogue → the source that confirms it.
-  Anything unverified is listed in the PR for a human to check.
+  Anything unverified is listed for the owner to check (in your reply, or the PR once PRs are back).
 
 ## Outputs
 1. `scene.json` as above.

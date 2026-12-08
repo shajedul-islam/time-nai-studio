@@ -34,7 +34,7 @@ Rules:
 - **Accuracy beats cleverness.** If the analogy makes a fact wrong, change the analogy, not the fact.
 - `script.md` must have an `## Analogy` section: the analogy in one sentence plus a mapping table (analogy → real concept).
 - `notes.md` must have a `## Where the analogy breaks` section.
-- New scene types (e.g. an illustrated restaurant) need a `template` PR. Until one exists, use `text` and the other existing visuals.
+- New scene types (e.g. an illustrated restaurant) need a separate `template` change. Until one exists, use `text` and the other existing visuals.
 
 ---
 

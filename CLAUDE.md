@@ -34,11 +34,11 @@ Claude Code reads this file automatically. Agents running in GitHub Actions read
    never publish without the `approved` label) once Ifthy or the GitHub Actions agents start contributing.
 4. **Accuracy beats cleverness.** Technical facts must be correct for a CS student audience. Research every claim against
    reliable sources (see "Fact-checking" in `docs/EPISODE_SPEC.md`), never take a premise on trust — not even the owner's —
-   and say clearly when an idea is inaccurate. If unsure, say so in the PR.
+   and say clearly when an idea is inaccurate. If unsure, say so (in your reply, or in the PR once PRs are back).
 5. **Original content only.** CS50 inspires the topic order — never copy its slides, footage or wording. No copyrighted characters.
-6. When a human corrects an episode (PR review comment, edit), add a one-line rule to `docs/LESSONS.md`.
+6. When a human corrects an episode (in chat, a PR review comment, or an edit), add a one-line rule to `docs/LESSONS.md`.
 
-## Workflow state (GitHub labels on the session PR / issue)
+## Workflow state (for later: GitHub labels on the session PR / issue once PRs resume — in solo mode the curriculum `status` tracks it)
 `planned` → `scripted` (agent opened PR) → `script-approved` (human) → `recorded` (recordings uploaded)
 → `rendered` (preview attached) → `approved` (human) → `published` (links written back)
 

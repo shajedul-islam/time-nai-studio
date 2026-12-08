@@ -23,7 +23,7 @@ Chosen automatically (`src/staging.ts`); override per line with `"shot": "..."` 
 - Nothing is ever fully still: blinking, bobbing, breathing zoom on Ifthy's card.
 
 ## Sound
-- Auto SFX from the timeline: whoosh on cuts, click for bulbs/torches, pop for reveals, ding/ting for payoffs.
+- Auto SFX from the timeline: whoosh on cuts, click for bulbs, torches and room switches, pop for reveals, ding/ting for payoffs.
 - The "ting" when Boltu's bulb fully lights is the channel's signature sound.
 - Music optional, very quiet (`public/music/bg.mp3`).
 
@@ -39,8 +39,8 @@ Chosen automatically (`src/staging.ts`); override per line with `"shot": "..."` 
   (a room, a switchboard, a fan, a restaurant kitchen, a tea stall), the animation shows that actual thing, drawn in the
   paper-lab style, and it changes with the dialogue (switch flips → the fan starts spinning). Abstract cards (bulbs,
   numbers, text) are only for the abstract part: the numbers, the terms, the sums.
-- If the scene doesn't exist as a visual yet, list it under "Visuals needed" in `script.md`; a `template` PR builds it
-  before the episode is rendered. Don't substitute generic bulbs or emoji for a real-world object.
+- If the scene doesn't exist as a visual yet, list it under "Visuals needed" in `script.md`; a separate `template` change
+  builds it before the episode is rendered. Don't substitute generic bulbs or emoji for a real-world object.
 - Each episode teaches ONE idea through ONE everyday analogy that matches its structure (see `docs/ANALOGIES.md`).
   Questions first: provoke the viewer's question, answer it inside the analogy, then name the real term.
 - End with a next-episode teaser that makes people follow.

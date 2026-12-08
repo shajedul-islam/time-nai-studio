@@ -21,7 +21,7 @@ Each episode folder contains:
 ## Length: standard or long
 - **Standard (default): 45–60 s.** Most topics. Short videos get finished, and completion drives reach.
 - **Long: 60 s – 2:40**, when the topic needs a full, natural explanation (`docs/CONVERSATION.md`). Set `"long": true`
-  in `scene.json` and say in `script.md` (and the PR) why it's long. Don't pad a topic to fill the time.
+  in `scene.json` and say in `script.md` (and in your reply) why it's long. Don't pad a topic to fill the time.
 - **Hard cap: 2:40** for the final render. YouTube Shorts allow up to 3 min. Facebook: the Reels API may refuse videos
   over 90 s — test with a manual upload; the fallback is posting as a regular Page video.
 
@@ -32,7 +32,7 @@ Each episode folder contains:
 - Estimated length: standard 40–62 s, long 55–150 s (the estimate leaves room for pauses and real speech; `npm run render` warns if the real narration goes over 2:40).
 - A new `visual` at least every 3 lines.
 - Only visual types implemented in `src/beats/BeatView.tsx`: `question`, `aha`, `title`, `bulbs`, `combos`,
-  `torchStory`, `room`, `roomGrid`, `text`, `binaryRain`, `outro`. Need a new one? Open a separate `template` PR — don't fake it.
+  `torchStory`, `room`, `roomGrid`, `text`, `binaryRain`, `outro`. Need a new one? Build it as a separate `template` change (its own commit) — don't fake it.
 - Line `text` is exactly what gets recorded; `script.md` must list the same lines in the same order.
 
 ## Fact-checking (every episode)
@@ -46,7 +46,7 @@ Each episode folder contains:
 - **Keep facts in their own context.** A fact about old computer screens is not a fact about old phone photos.
 - **Prefer what you can source.** If a number can't be verified, drop it or say "প্রায়/মোটামুটি" with a sourced range.
 - `script.md` gets a `## Fact check` table: every claim in the dialogue → the source that confirms it.
-  Anything unverified is listed in the PR for a human to check.
+  Anything unverified is listed for the owner to check (in your reply, or the PR once PRs are back).
 
 ## Writing tips
 - Banglish, spoken style. Read it out loud — if you run out of breath, split the line.
