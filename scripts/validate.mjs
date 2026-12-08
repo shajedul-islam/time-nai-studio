@@ -6,11 +6,18 @@ import fs from "node:fs";
 import path from "node:path";
 import {resolveEpisode} from "./episode.mjs";
 
-const VISUALS = ["question", "aha", "title", "bulbs", "combos", "torchStory", "text", "binaryRain", "outro"];
+const VISUALS = ["question", "aha", "title", "bulbs", "combos", "torchStory", "room", "roomGrid", "text", "binaryRain", "outro"];
 const MOODS = ["timid", "happy", "confused", "aha", "blown"];
 const SHOTS = ["column", "podcast", "ifthyZoom", "pip", "boltuBig", "hang", "hero"];
 const estimate = (t) => Math.max(1.6, t.replace(/\*/g, "").length * 0.075 + 0.6);
 const STING = 1.8;
+// Two lengths (docs/EPISODE_SPEC.md). "long": true in scene.json = a topic that needs more explanation.
+// Hard cap 160 s (2:40) for real renders; estimates stop at 150 s to leave room for pauses and real speech.
+// YouTube Shorts allow 3 min. Facebook: test each length; the Reels API may refuse > 90 s (fallback: post as a Page video).
+const LIMITS = {
+  standard: {lines: [10, 16], ifthy: [5, 8], boltu: [4, 7], secs: [40, 62]},
+  long: {lines: [14, 30], ifthy: [7, 22], boltu: [4, 11], secs: [55, 150]},
+};
 
 let ep;
 try {
@@ -40,9 +47,13 @@ const boltu = L.filter((l) => l.speaker === "boltu");
 
 if (typeof scene.session !== "number" || scene.session !== parseInt(id, 10)) err(`"session" should be ${parseInt(id, 10)}`);
 if (!scene.title) err(`missing "title"`);
-if (L.length < 10 || L.length > 16) err(`${L.length} lines — need 10–16`);
-if (ifthy.length < 5 || ifthy.length > 8) err(`Ifthy has ${ifthy.length} lines — need 5–8`);
-if (boltu.length < 4 || boltu.length > 7) err(`Boltu has ${boltu.length} lines — need 4–7`);
+if (scene.long !== undefined && typeof scene.long !== "boolean") err(`"long" must be true or false`);
+const kind = scene.long === true ? "long" : "standard";
+const lim = LIMITS[kind];
+const range = (n, [a, b], what) => (n < a || n > b) && err(`${what} ${n} — need ${a}–${b} (${kind})`);
+range(L.length, lim.lines, "lines:");
+range(ifthy.length, lim.ifthy, "Ifthy lines:");
+range(boltu.length, lim.boltu, "Boltu lines:");
 
 L.forEach((l, i) => {
   const n = `line ${i + 1}`;
@@ -77,7 +88,18 @@ L.forEach((l, i) => {
 });
 
 const secs = L.reduce((s, l) => s + estimate(l.text ?? ""), 0) + STING;
-if (secs < 40 || secs > 62) err(`estimated ${secs.toFixed(0)}s — aim for 40–62s`);
+if (secs < lim.secs[0] || secs > lim.secs[1]) {
+  const hint = kind === "standard" && secs > lim.secs[1] && secs <= LIMITS.long.secs[1] ? ` — cut it, or set "long": true if the topic really needs it` : "";
+  err(`estimated ${secs.toFixed(0)}s — ${kind} episodes aim for ${lim.secs[0]}–${lim.secs[1]}s${hint}`);
+}
+if (kind === "long" && fs.existsSync(path.join(dir, "script.md")) && !/long/i.test(fs.readFileSync(path.join(dir, "script.md"), "utf8")))
+  warn(`long episode: say in script.md why this topic needs more than 60s`);
+
+// teaching method (docs/ANALOGIES.md)
+const read = (f) => (fs.existsSync(path.join(dir, f)) ? fs.readFileSync(path.join(dir, f), "utf8") : "");
+if (!/^##+\s*Analogy/im.test(read("script.md"))) warn(`script.md has no "## Analogy" section (one sentence + mapping table)`);
+if (!/^##+\s*Fact check/im.test(read("script.md"))) warn(`script.md has no "## Fact check" section (claim → source)`);
+if (!/^##+\s*Where the analogy breaks/im.test(read("notes.md"))) warn(`notes.md has no "## Where the analogy breaks" section`);
 
 // script.md must contain every line (keywords stripped)
 if (fs.existsSync(path.join(dir, "script.md"))) {
@@ -89,7 +111,7 @@ if (fs.existsSync(path.join(dir, "script.md"))) {
   });
 }
 
-console.log(`\n${ep.series}/${dirName}: ${L.length} lines (Ifthy ${ifthy.length}, Boltu ${boltu.length}), ~${secs.toFixed(0)}s`);
+console.log(`\n${ep.series}/${dirName}: ${L.length} lines (Ifthy ${ifthy.length}, Boltu ${boltu.length}), ~${secs.toFixed(0)}s, ${kind}`);
 warns.forEach((w) => console.log(`  ⚠ ${w}`));
 errors.forEach((e) => console.log(`  ✗ ${e}`));
 console.log(errors.length ? `\n✗ ${errors.length} error(s)` : `\n✓ passes the episode spec`);

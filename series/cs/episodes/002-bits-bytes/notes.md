@@ -1,16 +1,28 @@
-# Session 002 — Bits, Bytes, KB, MB, GB (and why 64 GB shows as 59.6)
+# Session 002 — Bit, Byte, KB, MB, GB
 
 📺 Video: _YouTube link_ · _Facebook link_
 
 ## TL;DR
-A **byte** is 8 bits, which gives 2⁸ = **256** possible patterns. Storage sizes are counted in bytes and grow in steps: KB, MB, GB, TB. Manufacturers use steps of **1000** (decimal, SI). Many operating systems, including Windows, use steps of **1024** (2¹⁰) but still write "GB". So a 64 GB drive (64,000,000,000 bytes) shows up in Windows as about **59.6 GB**. Nothing is missing. The two numbers just use different units.
+A **byte** is 8 bits, which gives 2⁸ = **256** possible patterns. Data is counted in bytes and grows in steps: KB, MB, GB, TB — officially steps of **1000** (SI). Memory is often counted in steps of **1024** (2¹⁰), officially called KiB, MiB, GiB. One GB is a billion bytes (১০০ কোটি), so a 128 GB phone holds about ১২,৮০০ কোটি bytes.
 
-## The story
-Boltu buys a "64 GB" pen drive, plugs it into his laptop and sees 59.6 GB. Did the shopkeeper cheat him? No. The box and the laptop measure in different units.
+## The analogy
+Session 001's bedroom switchboard, scaled up: one switch is a bit, and a long board with **8 switches** side by side is a byte. Every extra switch doubles the patterns, so 8 switches give 256. Big units work like our হাজার, লাখ, কোটি: names for counting lots of bytes at once.
+
+## Why 8 bits?
+- Some earlier computers used **6-bit** character codes: only 2⁶ = 64 patterns. Upper case (26) + lower case (26) + digits (10) is already 62, so there is no room for punctuation and symbols.
+- **8 bits** give 256 patterns: plenty for all of those.
+- 8 is a **power of two** (2 × 2 × 2), which made hardware and software simpler.
+- IBM's **System/360** (announced 1964) adopted the 8-bit byte. Fred Brooks, who managed the project, later called it one of his most important decisions. The rest of the industry followed gradually (minicomputers in the late 1960s–70s, then microprocessors like the 8080).
+- The word "byte" (Werner Buchholz, 1956) originally had no fixed size.
+
+## Where the analogy breaks
+- A byte isn't a physical row of 8 switches in one place; it's 8 bits the computer **treats as one unit** (one address in memory).
+- হাজার, লাখ, কোটি go up by different steps (100, 100); KB → MB → GB always go up by 1000 (or 1024 for memory).
+- Real memory doesn't use wall switches: RAM keeps bits as tiny charges, storage as trapped charge or magnetism (see Session 001 notes).
 
 ## Key ideas
 1. **Bit**: a single 0 or 1 (Session 001).
-2. **Byte = 8 bits** gives 2⁸ = 256 patterns (0–255). That is enough for one character of English text, as we'll see with ASCII next session. Early computers used various byte sizes. 8 bits became the de facto standard in the 1960s–70s.
+2. **Byte = 8 bits** gives 2⁸ = 256 patterns (0–255). That is enough for one character of English text (ASCII, Session 004). Early computers used various byte sizes; 8 bits became the de facto standard after IBM System/360 (1964).
 3. **Decimal (SI) prefixes**, used by drive makers, networking, and macOS since 10.6:
    | Unit | Bytes |
    |---|---|
@@ -42,6 +54,8 @@ See [`code/units.py`](code/units.py). It converts a marketed size into what Wind
 _Ifthy: write 2–3 lines in your own words here before committing._
 
 ## References
+- Fred Brooks / System/360 and the 8-bit byte: https://jvns.ca/blog/2023/03/06/possible-reasons-8-bit-bytes/
+- NIST, Prefixes for binary multiples: https://www.physics.nist.gov/cgi-bin/cuu/Info/Units/binary.html
 - IEC 80000-13 binary prefixes (KiB, MiB, GiB): https://en.wikipedia.org/wiki/Binary_prefix
 - Byte history: https://en.wikipedia.org/wiki/Byte
 - Harvard CS50x, Week 0 (inspiration for topic order): https://cs50.harvard.edu/x/

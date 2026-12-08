@@ -14,11 +14,14 @@ mostly hands-off production system where humans only approve — possibly reusab
 - Format: cold open (Boltu asks) → 1.8s sting → Q&A → aha + ting → teaser. Dynamic camera shots per line.
 - Rendering: Remotion template (no AI video/avatar tools — Higgsfield and Lemo-Opuscar were evaluated and rejected: cost, authenticity, tokens).
 - Content organised in series (`series/cs` first).
+- Teaching method (2026-12-01): question → one everyday analogy → real term, as a question ladder. Shared analogies (restaurant for systems topics) live in `docs/ANALOGIES.md`.
+- Length (2026-12-01, revised 2026-12-07): standard 45–60 s; **long up to 2:40** so explanations can be natural and complete (`"long": true`, reason in script.md/PR). YouTube Shorts allow 3 min; Facebook Reels API may refuse > 90 s — test, fallback is a regular Page video. Enforced by `npm run validate`; `npm run render` warns past 2:40.
 
 ## Status
 - [x] Template: paper-lab style, captions, SFX, shots, Boltu, sting
 - [x] Voice pipeline (`scripts/render.mjs`): splits `face.mp4` + `boltu.m4a` at pauses, pitch-shifts Boltu, per-line timing — tested with synthetic audio only
 - [x] Episode cs/001 (binary) — passes `npm run validate -- cs 001`
+- [x] cs/001 rewritten (2026-12-07) around the switchboard analogy (fan, light, mosquito machine; why 1-2-4; voltage). Long episode, ~85s. Needs Ifthy's script review.
 - [x] Style memory: `CLAUDE.md`, `docs/*`, validator, project skill `.claude/skills/time-nai-episode-writer`
 - [x] First real render on the laptop (2026-11-30): `npm run render -- cs 001` → `out/cs-001-binary-bulbs.mp4` (1080×1920, ~58s, silent preview with placeholder faces — no recordings yet). Remotion 4.0.547, no warnings.
 - [ ] Real recordings for cs/001 (Ifthy) + sting voice `public/sting/tagline.wav`

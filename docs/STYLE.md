@@ -5,7 +5,7 @@
 - Flat line-art illustrations, thick ink outlines, soft grey drop shadow under cards.
 - Monospace uppercase tags for labels/counters: `SESSION 001/100`, `2 BULBS 4/4`, `SECRET CODE`.
 - Fonts: Hind Siliguri (Bangla + Latin text), JetBrains Mono (tags, numbers, code).
-- Format: 1080×1920, 30 fps, 45–60 s. Bottom third stays clear (platform buttons/description).
+- Format: 1080×1920, 30 fps, 45–60 s (long episodes up to 2:40, see `docs/EPISODE_SPEC.md`). Bottom third stays clear (platform buttons/description).
 
 ## Captions
 - 1–3 words at a time, appearing word by word, centred at y≈1250.
@@ -29,6 +29,18 @@ Chosen automatically (`src/staging.ts`); override per line with `"shot": "..."` 
 
 ## Editorial voice
 - Banglish: Bangla sentences, English technical terms (bit, binary, loop, function…).
-- Friendly, playful, never condescending. Short lines (≤ 90 characters).
-- Each episode teaches ONE idea, through a relatable Bangladeshi story or analogy first, then the real concept.
+- Friendly, playful, never condescending. Each line ≤ 90 characters (split longer thoughts across lines).
+- **Conversation style: follow `docs/CONVERSATION.md`.** In short: Ifthy talks like a warm older brother (তুই),
+  in full natural sentences; every step is said out loud (example → what it shows → the real term); no "=", "+", "→"
+  in spoken lines; Boltu guesses, objects and reacts in full sentences; too long → cut an idea or split, never compress.
+
+## Real-life scenes on screen
+- **Show the real-life scene, as literally as possible.** When a line talks about something from everyday life
+  (a room, a switchboard, a fan, a restaurant kitchen, a tea stall), the animation shows that actual thing, drawn in the
+  paper-lab style, and it changes with the dialogue (switch flips → the fan starts spinning). Abstract cards (bulbs,
+  numbers, text) are only for the abstract part: the numbers, the terms, the sums.
+- If the scene doesn't exist as a visual yet, list it under "Visuals needed" in `script.md`; a `template` PR builds it
+  before the episode is rendered. Don't substitute generic bulbs or emoji for a real-world object.
+- Each episode teaches ONE idea through ONE everyday analogy that matches its structure (see `docs/ANALOGIES.md`).
+  Questions first: provoke the viewer's question, answer it inside the analogy, then name the real term.
 - End with a next-episode teaser that makes people follow.

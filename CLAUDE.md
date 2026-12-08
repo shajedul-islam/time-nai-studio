@@ -15,6 +15,8 @@ Claude Code reads this file automatically. Agents running in GitHub Actions read
 |---|---|
 | `docs/STYLE.md` | Visual + editorial style (paper lab look, captions, shots, sound) |
 | `docs/BOLTU.md` | Boltu's character bible — look, personality, voice, running gags |
+| `docs/CONVERSATION.md` | How Ifthy and Boltu talk: natural, fully explained dialogue, with before/after examples |
+| `docs/ANALOGIES.md` | How we teach (question → everyday analogy → real term) + the analogy bank (restaurant etc.) |
 | `docs/EPISODE_SPEC.md` | The exact episode format and `scene.json` rules |
 | `docs/ROADMAP.md` | Status, decisions, risks, and the agentic-system plan — **update it as work progresses** |
 | `docs/LESSONS.md` | Corrections humans made to past episodes — **never repeat these mistakes** |
@@ -27,7 +29,9 @@ Claude Code reads this file automatically. Agents running in GitHub Actions read
    An episode agent edits only its own episode folder. Template changes go in a separate PR labelled `template`.
 2. **Every episode must pass `npm run validate -- <series> NNN`** before a PR is opened.
 3. **Humans approve, agents propose.** Agents open PRs and comment; they never merge, never publish without the `approved` label.
-4. **Accuracy beats cleverness.** Technical facts must be correct for a CS student audience. If unsure, say so in the PR.
+4. **Accuracy beats cleverness.** Technical facts must be correct for a CS student audience. Research every claim against
+   reliable sources (see "Fact-checking" in `docs/EPISODE_SPEC.md`), never take a premise on trust — not even the owner's —
+   and say clearly when an idea is inaccurate. If unsure, say so in the PR.
 5. **Original content only.** CS50 inspires the topic order — never copy its slides, footage or wording. No copyrighted characters.
 6. When a human corrects an episode (PR review comment, edit), add a one-line rule to `docs/LESSONS.md`.
 

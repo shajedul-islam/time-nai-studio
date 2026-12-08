@@ -129,7 +129,11 @@ if (face && boltuRec) {
     run("ffmpeg", ["-y", "-hide_banner", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", list, "-c", "pcm_s16le", narration]);
     props.narration = `_render/narration-${id}.wav`;
     props.durations = durations;
-    console.log(`Narration built: ${durations.reduce((a, b) => a + b, 0).toFixed(1)}s of speech + ${STING}s sting`);
+    const total = durations.reduce((a, b) => a + b, 0) + STING;
+    console.log(`Narration built: ${(total - STING).toFixed(1)}s of speech + ${STING}s sting`);
+    if (total > 160) console.warn(`⚠ ${total.toFixed(1)}s — over the 2:40 cap. Cut a whole idea (never compress the wording) or split the episode.`);
+    else if (total > 90) console.warn(`ℹ ${total.toFixed(1)}s — over 90s: fine for YouTube Shorts; check Facebook accepts it as a Reel (else post as a Page video).`);
+    else if (total > 62 && !scene.long) console.warn(`⚠ ${total.toFixed(1)}s — longer than a standard episode (45–60s). Fine only if intended.`);
   }
 } else {
   console.log(
