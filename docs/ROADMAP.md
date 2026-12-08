@@ -21,14 +21,16 @@ mostly hands-off production system where humans only approve — possibly reusab
 - [x] Template: paper-lab style, captions, SFX, shots, Boltu, sting
 - [x] Voice pipeline (`scripts/render.mjs`): splits `face.mp4` + `boltu.m4a` at pauses, pitch-shifts Boltu, per-line timing — tested with synthetic audio only
 - [x] Episode cs/001 (binary) — passes `npm run validate -- cs 001`
-- [x] cs/001 rewritten (2026-12-07) around the switchboard analogy (fan, light, mosquito machine; why 1-2-4; voltage). Long episode, ~85s. Needs Ifthy's script review.
+- [x] cs/001–003 rewritten/written (2026-12-07) in the natural style (`docs/CONVERSATION.md`), owner-approved dialogue, each with a fact-check table. cs/001 switchboard (~2:20), cs/002 bit/byte/KB/MB/GB (~2:10), cs/003 old phone photos (~2:30, new).
+- [x] Template: `room` + `roomGrid` visuals (bedroom, switchboard, fan, tube light, mosquito machine, night/sleeper). cs/001 renders with them (silent preview, 2:23).
+- [ ] Template: visuals for cs/002 (phone shop, 8-switch board, old computer) and cs/003 (photo → pixels zoom, tiled floor, old vs new phone, lens/light, 4 MB vs 128 GB boxes, compression, filmstrip) — needed before rendering them
 - [x] Style memory: `CLAUDE.md`, `docs/*`, validator, project skill `.claude/skills/time-nai-episode-writer`
 - [x] First real render on the laptop (2026-11-30): `npm run render -- cs 001` → `out/cs-001-binary-bulbs.mp4` (1080×1920, ~58s, silent preview with placeholder faces — no recordings yet). Remotion 4.0.547, no warnings.
 - [ ] Real recordings for cs/001 (Ifthy) + sting voice `public/sting/tagline.wav`
-- [x] Episode cs/002 (bits-bytes) scripted 2026-12-01 with the episode-writer skill. It passes validate (~61s) and needs human script review.
-- [ ] Episode cs/003 (ascii)
 - [x] cs/001 teaser re-worded to point to bits-bytes (was "letter (ASCII)") so it matches the curriculum order.
-- [ ] Template idea: a `units` ladder visual (bit → byte → KB → MB → GB). Also, `bulbs` overflows at 8 bulbs (size 110 + gap 30 > 1080px), so a byte can't be shown as 8 bulbs yet. 002 uses `text` beats for now.
+- [ ] Template idea: a `units` ladder visual (bit → byte → KB → MB → GB). `bulbs` overflows at 8 bulbs, so a byte needs the 8-switch board visual.
+- [ ] First manual publish of cs/001 on YouTube + Facebook — tests the >90 s length on Facebook Reels
+- [ ] Branch `episode/cs-003-ascii` predates the renumbering: ASCII is now episode 4
 
 ## Known risks / check on first real render
 - ~~`OffthreadVideo` `startFrom` deprecated (renamed `trimBefore`)~~ — **fixed** in `src/components/FaceCam.tsx` (2026-11-30).
